@@ -14,10 +14,10 @@
       "projectName": "ai-training-exercises"
     },
     "coda": {
-      "docId": null,
-      "docName": null,
-      "pageId": null,
-      "pageName": null
+      "docId": "2ZHW7u5Ykd",
+      "docName": "ai-training-exercises",
+      "pageId": "section-MnaGyh-JVw",
+      "pageName": "Technical documentation"
     },
     "github": {
       "repo": "alejandroSvitla/training-exercises",
@@ -43,7 +43,7 @@
       "autoSync": false
     },
     "documentation": {
-      "provider": null,
+      "provider": "coda",
       "autoSync": false
     }
   },
