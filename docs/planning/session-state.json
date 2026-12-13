@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "session": {
+    "id": "session-2026-12-13-1245",
+    "startedAt": "2026-12-13T12:45:32-03:00",
+    "lastActivity": "2026-12-13T12:56:00-03:00",
+    "status": "ended",
+    "focus": null,
+    "endedAt": "2026-12-13T12:56:00-03:00"
+  },
+  "work": {
+    "currentTask": {
+      "title": "Restore regressed GitHub workflows, then pick up CLA-6 Inline AI Priority Triage",
+      "issueId": "CLA-6"
+    },
+    "inProgress": [],
+    "completed": [
+      { "title": "Session 3 environment setup: Claude Workflow System installed, CLAUDE.md customized", "issueId": null }
+    ],
+    "blocked": []
+  },
+  "git": {
+    "branch": "main",
+    "uncommittedAtStart": 78,
+    "commitsThisSession": 1,
+    "lastCommit": "c31d4da"
+  },
+  "blockers": [],
+  "decisions": [
+    {
+      "description": "Work against a personal fork (origin) with RedBlueAI as upstream",
+      "rationale": "Account has read-only access to RedBlueAI/training-exercises",
+      "relatedTask": null
+    },
+    {
+      "description": "Do not commit the setup-generated GitHub workflows",
+      "rationale": "They revert fixes 938ff19 and 4c8d5db already on main",
+      "relatedTask": null
+    },
+    {
+      "description": "Code marked DELIBERATE VULNERABILITY stays untouched",
+      "rationale": "Training material for Sessions 5 and 10; guardrail added to CLAUDE.md",
+      "relatedTask": null
+    }
+  ],
+  "notes": [
+    "Session 3 complete. Next: Session 4. Assign CLA-6 or CLA-5 to yourself so /StartSession picks it up.",
+    "Restore .github/workflows with git checkout -- .github/workflows/",
+    "Coda not configured; ANTHROPIC_API_KEY not yet in the fork's secrets"
+  ],
+  "mcpConnections": {
+    "taskManagement": true,
+    "documentation": false
+  },
+  "project": {
+    "name": "ai-training-exercises",
+    "type": "nextjs",
+    "variant": "nextjs-development"
+  },
+  "integrations": {
+    "linear": { "teamName": "Claude-course-svitla", "projectName": "ai-training-exercises" },
+    "coda": { "docName": null, "pageName": null },
+    "github": { "owner": "alejandroSvitla", "repo": "training-exercises" }
+  },
+  "testAccounts": []
+}
