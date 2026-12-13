@@ -37,3 +37,6 @@ data.db
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Workflow setup backup (Replace mode)
+.claude.backup/

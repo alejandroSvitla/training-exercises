@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "ai-training-exercises",
+    "description": "Next.js training app for the Svitla AI-Assisted SDLC course",
+    "type": "nextjs",
+    "variant": "nextjs-development"
+  },
+  "projectMetadata": {
+    "linear": {
+      "teamId": "b7f1af94-a454-4c62-9d00-30a1aac0c975",
+      "teamName": "Claude-course-svitla",
+      "projectId": "ab6b4ed4-f181-4997-a881-357ed54b25f7",
+      "projectName": "ai-training-exercises"
+    },
+    "coda": {
+      "docId": null,
+      "docName": null,
+      "pageId": null,
+      "pageName": null
+    },
+    "github": {
+      "repo": "alejandroSvitla/training-exercises",
+      "owner": "alejandroSvitla",
+      "name": "training-exercises",
+      "upstream": "RedBlueAI/training-exercises"
+    }
+  },
+  "workflow": {
+    "sessionManagement": {
+      "enabled": true,
+      "autoSave": true,
+      "saveInterval": 300
+    },
+    "ciIntegration": {
+      "enabled": true,
+      "codeReview": true,
+      "securityReview": true
+    },
+    "taskManagement": {
+      "provider": "linear",
+      "projectKey": "CLA",
+      "autoSync": false
+    },
+    "documentation": {
+      "provider": null,
+      "autoSync": false
+    }
+  },
+  "agents": {
+    "defaultModel": "sonnet",
+    "enabled": [
+      "code-writer",
+      "reviewer",
+      "test-planner",
+      "doc-writer",
+      "nextjs-specialist",
+      "react-component-writer",
+      "api-route-designer"
+    ]
+  },
+  "commands": {
+    "enabled": [
+      "StartSession",
+      "EndSession",
+      "SessionStatus",
+      "ImplementFeature",
+      "FixBug",
+      "ReviewCode",
+      "GenerateTests",
+      "CreateComponent",
+      "CreateAPIRoute"
+    ]
+  },
+  "paths": {
+    "docs": "docs",
+    "knowledge": "knowledge",
+    "specs": "docs/specs",
+    "planning": "docs/planning",
+    "prd": "knowledge/prd",
+    "architecture": "knowledge/architecture"
+  },
+  "installation": {
+    "installedBy": "claude-workflow-plugin 1.3.1",
+    "baseVersion": "2.4.0",
+    "variant": "nextjs-development",
+    "variantVersion": "1.1.0",
+    "installedAt": "2026-12-13",
+    "setupType": "replace"
+  }
+}
