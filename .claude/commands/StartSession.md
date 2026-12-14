@@ -20,7 +20,7 @@ Make ALL of these calls simultaneously in one tool-call round:
 2. **Read** `/docs/planning/CURRENT-STATE.md` — project status summary
 3. **Run** `git log --oneline -10` — recent commits
 4. **Run** `git status` — working tree state
-5. **Query task management** for issues assigned to me in the configured project (use project/team filters from CLAUDE.md)
+5. **Query task management** for issues assigned to me in the configured project (use project/team filters from CLAUDE.md). To keep the query small, use `limit: 10`, only open issues (state types `started` and `unstarted`), and only the fields `id, title, priority, status, assignee, labels`. These values mirror `workflow.taskManagement.startSession` in `.claude/settings.json`; keep the two in sync, and don't read settings.json here, since that would add a round trip
 6. **Run** version check (include in the same parallel batch):
    ```bash
    LOCAL=$(cat .claude/VERSION 2>/dev/null || echo "unknown"); REMOTE=$(curl -sf --max-time 2 https://raw.githubusercontent.com/alejandroSvitla/claude-workflow/main/base/VERSION || echo ""); echo "$LOCAL|$REMOTE"

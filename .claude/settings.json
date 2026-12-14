@@ -40,7 +40,12 @@
     "taskManagement": {
       "provider": "linear",
       "projectKey": "CLA",
-      "autoSync": false
+      "autoSync": false,
+      "startSession": {
+        "maxItems": 10,
+        "states": ["started", "unstarted"],
+        "fields": ["id", "title", "priority", "status", "assignee", "labels"]
+      }
     },
     "documentation": {
       "provider": "coda",
