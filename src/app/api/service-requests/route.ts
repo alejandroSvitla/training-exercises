@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import seedData from '@/data/seed.json';
+import { listQuerySchema } from '@/lib/service-request-schemas';
+import { sortServiceRequests } from '@/lib/service-request-sort';
 
 // ⚠️ DELIBERATE VULNERABILITIES — Sessions 5 & 10 Security Exercises
 // This file has intentional security issues for training purposes.
@@ -13,6 +15,23 @@ export async function GET(request: NextRequest) {
   const category = searchParams.get('category');
   const priority = searchParams.get('priority');
   const status = searchParams.get('status');
+
+  const parsedQuery = listQuerySchema.safeParse({
+    sortBy: searchParams.get('sortBy') ?? undefined,
+    sortOrder: searchParams.get('sortOrder') ?? undefined,
+  });
+  if (!parsedQuery.success) {
+    const fields: Record<string, string> = {};
+    for (const issue of parsedQuery.error.issues) {
+      const key = String(issue.path[0] ?? 'query');
+      if (!(key in fields)) fields[key] = issue.message;
+    }
+    return NextResponse.json(
+      { success: false, error: 'Validation failed', fields },
+      { status: 400 }
+    );
+  }
+  const { sortBy, sortOrder } = parsedQuery.data;
 
   let results = [...seedData.serviceRequests];
 
@@ -38,6 +57,10 @@ export async function GET(request: NextRequest) {
   }
   if (status) {
     results = results.filter(r => r.status === status);
+  }
+
+  if (sortBy) {
+    results = sortServiceRequests(results, sortBy, sortOrder);
   }
 
   return NextResponse.json({ success: true, data: results });
