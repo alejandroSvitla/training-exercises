@@ -50,7 +50,7 @@ This is a **Field Service Management Dashboard** — a realistic application tha
 - **Framework:** Next.js 14 (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
-- **AI:** Groq (llama-3.1-8b-instant, free tier)
+- **AI:** Groq (openai/gpt-oss-20b, free tier)
 
 ## ⚠️ Important Note
 

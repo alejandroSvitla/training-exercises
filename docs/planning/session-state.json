@@ -1,12 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "session": {
-    "id": "session-2026-12-13-1245",
-    "startedAt": "2026-12-13T12:45:32-03:00",
-    "lastActivity": "2026-12-13T12:56:00-03:00",
-    "status": "ended",
-    "focus": null,
-    "endedAt": "2026-12-13T12:56:00-03:00"
+    "id": "session-2026-12-14-1940",
+    "startedAt": "2026-12-14T19:40:10-03:00",
+    "lastActivity": "2026-12-14T19:40:10-03:00",
+    "status": "active",
+    "focus": "general"
   },
   "work": {
     "currentTask": {
@@ -21,9 +20,9 @@
   },
   "git": {
     "branch": "main",
-    "uncommittedAtStart": 78,
-    "commitsThisSession": 1,
-    "lastCommit": "c31d4da"
+    "uncommittedAtStart": 4,
+    "commitsThisSession": 0,
+    "lastCommit": "8f8e087"
   },
   "blockers": [],
   "decisions": [
@@ -59,8 +58,8 @@
   },
   "integrations": {
     "linear": { "teamName": "Claude-course-svitla", "projectName": "ai-training-exercises" },
-    "coda": { "docName": null, "pageName": null },
-    "github": { "owner": "alejandroSvitla", "repo": "training-exercises" }
+    "coda": { "docId": "2ZHW7u5Ykd", "docName": "ai-training-exercises", "pageId": "section-MnaGyh-JVw", "pageName": "Technical documentation" },
+    "github": { "owner": "alejandroSvitla", "repo": "training-exercises", "upstream": "RedBlueAI/training-exercises" }
   },
   "testAccounts": []
 }
