@@ -28,6 +28,8 @@ export const AITriageModal: FC<AITriageModalProps> = ({ request, onClose, onAppl
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  const backdropMouseDownRef = useRef(false);
+  const isSavingRef = useRef(false);
 
   const [result, setResult] = useState<TriageResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -35,6 +37,7 @@ export const AITriageModal: FC<AITriageModalProps> = ({ request, onClose, onAppl
   const [attempt, setAttempt] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  isSavingRef.current = isSaving;
 
   // Fetch AI triage
   useEffect(() => {
@@ -75,7 +78,7 @@ export const AITriageModal: FC<AITriageModalProps> = ({ request, onClose, onAppl
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onCloseRef.current();
+        if (!isSavingRef.current) onCloseRef.current();
         return;
       }
       if (e.key !== 'Tab' || !panelRef.current) return;
@@ -111,6 +114,7 @@ export const AITriageModal: FC<AITriageModalProps> = ({ request, onClose, onAppl
 
   const handleApply = useCallback(async () => {
     if (!result) return;
+    isSavingRef.current = true;
     setIsSaving(true);
     setSaveError(null);
     try {
@@ -136,8 +140,13 @@ export const AITriageModal: FC<AITriageModalProps> = ({ request, onClose, onAppl
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      onMouseDown={(e) => {
+        backdropMouseDownRef.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        const startedOnBackdrop = backdropMouseDownRef.current;
+        backdropMouseDownRef.current = false;
+        if (e.target === e.currentTarget && startedOnBackdrop && !isSaving) onClose();
       }}
     >
       <div
@@ -155,7 +164,8 @@ export const AITriageModal: FC<AITriageModalProps> = ({ request, onClose, onAppl
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="rounded-md border border-slate-300 px-3 py-1 text-sm text-slate-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"
+            disabled={isSaving}
+            className="rounded-md border border-slate-300 px-3 py-1 text-sm text-slate-700 hover:bg-slate-100 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"
           >
             Close
           </button>
