@@ -1,29 +1,43 @@
 {
   "schemaVersion": "1.0.0",
   "session": {
-    "id": "session-2026-12-13-1245",
-    "startedAt": "2026-12-13T12:45:32-03:00",
-    "lastActivity": "2026-12-13T12:56:00-03:00",
+    "id": "session-2026-12-17-2058",
+    "startedAt": "2026-12-17T20:58:16-03:00",
+    "lastActivity": "2026-12-17T21:14:00-03:00",
     "status": "ended",
-    "focus": null,
-    "endedAt": "2026-12-13T12:56:00-03:00"
+    "endedAt": "2026-12-17T21:14:00-03:00",
+    "focus": "feature",
+    "previousSession": { "id": "session-2026-12-17-2100", "endedAt": "2026-12-17T20:58:16-03:00" }
   },
   "work": {
     "currentTask": {
-      "title": "Restore regressed GitHub workflows, then pick up CLA-6 Inline AI Priority Triage",
+      "title": "CLA-6: decide on E2E work (Playwright + E2E_MOCK_AI + axe, or split into new issue), manual browser check, then close",
       "issueId": "CLA-6"
     },
-    "inProgress": [],
+    "inProgress": [
+      { "title": "Inline AI Priority Triage: implemented and reviewed; E2E tests and browser check pending", "issueId": "CLA-6" }
+    ],
     "completed": [
-      { "title": "Session 3 environment setup: Claude Workflow System installed, CLAUDE.md customized", "issueId": null }
+      { "title": "Inline AI triage: store + PATCH, modal UI, dev-manager fixes, reviewer fixes (1df75d9..ab288ea)", "issueId": "CLA-6" },
+      { "title": "Create the dev-manager agent (4e361c0)", "issueId": null },
+      { "title": "Add Zod Validation to /api/service-requests (834f24f, Linear Done)", "issueId": "CLA-5" },
+      { "title": "Test plans for service-requests page and API route (step 1.7, b72dbd7)", "issueId": "CLA-7" },
+      { "title": "Session 3 environment setup: Claude Workflow System installed, CLAUDE.md customized", "issueId": null },
+      { "title": "Session 5 AI triage enhancements (batch endpoint, cache, zod triage schemas)", "issueId": null },
+      { "title": "Sortable columns for Service Requests table", "issueId": "CLA-7" }
+    ],
+    "pendingTasks": [
+      { "title": "CLA-6 T5: E2E_MOCK_AI mock + Playwright (chromium/firefox/webkit) + axe scan, or split into new issue", "issueId": "CLA-6" },
+      { "title": "CLA-6 low review findings: focus after failed save, abort PATCH on unmount, POST writes to store", "issueId": "CLA-6" },
+      { "title": "Push feature/session-6", "issueId": null }
     ],
     "blocked": []
   },
   "git": {
-    "branch": "main",
-    "uncommittedAtStart": 78,
-    "commitsThisSession": 1,
-    "lastCommit": "c31d4da"
+    "branch": "feature/session-6",
+    "uncommittedAtStart": 0,
+    "commitsThisSession": 10,
+    "lastCommit": "86644d9"
   },
   "blockers": [],
   "decisions": [
@@ -41,16 +55,59 @@
       "description": "Code marked DELIBERATE VULNERABILITY stays untouched",
       "rationale": "Training material for Sessions 5 and 10; guardrail added to CLAUDE.md",
       "relatedTask": null
+    },
+    {
+      "description": "Session 6 PRDs recreated in own Coda doc (PRD: Session 6; PRD: Inline AI Priority Triage)",
+      "rationale": "Instructor's course Coda doc is not readable from this account",
+      "relatedTask": null
+    },
+    {
+      "description": "Sortable table built as a client component with fetch + AbortController (README approach), not server + URL params",
+      "rationale": "Chosen at the /ImplementFeature spec checkpoint",
+      "relatedTask": "CLA-7"
+    },
+    {
+      "description": "Status sort order open > assigned > in-progress > completed; priority emergency > urgent > routine > low; unknown values last",
+      "rationale": "Follows seed.json values, not the outdated ServiceRequest type",
+      "relatedTask": "CLA-7"
+    },
+    {
+      "description": "Feasibility scoped to the feature only; Zod bug left for Section 2",
+      "rationale": "Feature + bug would fill the whole 1-session budget",
+      "relatedTask": "CLA-5"
+    },
+    {
+      "description": "CLA-6 persistence: in-memory store on globalThis seeded from seed.json; GET reads it",
+      "rationale": "Decided 2026-12-06 in CLA-6; no database in the project",
+      "relatedTask": "CLA-6"
+    },
+    {
+      "description": "CLA-6 option A: implement and verify with lint/build/curl now, defer Playwright E2E + AI mock",
+      "rationale": "Playwright not installed; E2E adds ~1.5-2 h",
+      "relatedTask": "CLA-6"
+    },
+    {
+      "description": "dev-manager has read-only tools and returns delegation plans; the main session launches the specialists",
+      "rationale": "Subagents cannot launch subagents; enforces never-writes-code",
+      "relatedTask": "CLA-6"
     }
   ],
   "notes": [
-    "Session 3 complete. Next: Session 4. Assign CLA-6 or CLA-5 to yourself so /StartSession picks it up.",
-    "Restore .github/workflows with git checkout -- .github/workflows/",
-    "Coda not configured; ANTHROPIC_API_KEY not yet in the fork's secrets"
+    "Completed sortable columns feature. Logged inline AI triage to backlog. Resuming after lunch.",
+    "Next: /StartSession focus=\"feature\", then /GenerateTests (step 1.7).",
+    "/LogNewFeature for Inline AI Priority Triage found duplicate CLA-6: no new issue; CLA-6 assigned and linked to own PRD.",
+    "The list-query zod schema (src/lib/service-request-schemas.ts) is the one CLA-5 should extend.",
+    "dev-manager agent does not exist yet; needed for Sections 2 and 3.",
+    "ANTHROPIC_API_KEY not in the fork's secrets; .github/workflows restore still pending",
+    "CLA-5 closed without the Playwright tests its DoD lists (Playwright not installed); reopen if full DoD is wanted.",
+    "Empty leftover folder ../training-exercises-cla5 could not be deleted (OneDrive lock).",
+    "Session 6 Sections 2 and 3 done. Next: CLA-6 E2E decision, browser check of the modal, push, Session 6 debrief, Session 7.",
+    "Agent worktrees (isolation: worktree) start from main; tell agents to reset to feature/session-6 first.",
+    "Linear: CLA-6 progress comment and project update document posted 2026-12-17."
   ],
   "mcpConnections": {
     "taskManagement": true,
-    "documentation": false
+    "documentation": true
   },
   "project": {
     "name": "ai-training-exercises",
@@ -59,8 +116,8 @@
   },
   "integrations": {
     "linear": { "teamName": "Claude-course-svitla", "projectName": "ai-training-exercises" },
-    "coda": { "docName": null, "pageName": null },
-    "github": { "owner": "alejandroSvitla", "repo": "training-exercises" }
+    "coda": { "docId": "2ZHW7u5Ykd", "docName": "ai-training-exercises", "pageId": "section-MnaGyh-JVw", "pageName": "Technical documentation" },
+    "github": { "owner": "alejandroSvitla", "repo": "training-exercises", "upstream": "RedBlueAI/training-exercises" }
   },
   "testAccounts": []
 }

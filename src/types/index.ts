@@ -30,7 +30,19 @@ export interface TriageResult {
   skillLevel: string;
   suggestedResponse: string;
   reasoning: string;
+  /** Model's own estimate, integer 0 to 100 (not a measured probability) */
+  confidence: number;
 }
+
+/** A triage result as returned by the API */
+export interface TriageResponse extends TriageResult {
+  cached: boolean;
+}
+
+/** One entry of the batch endpoint's `data` array, in request order */
+export type BatchTriageItem =
+  | { success: true; data: TriageResponse }
+  | { success: false; error: string };
 
 export interface ApiResponse<T> {
   success: boolean;
