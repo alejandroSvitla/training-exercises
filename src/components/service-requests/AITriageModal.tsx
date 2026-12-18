@@ -205,8 +205,14 @@ export const AITriageModal: FC<AITriageModalProps> = ({ request, onClose, onAppl
         </div>
 
         <div className="border-t pt-4" aria-busy={isLoading}>
-          <div aria-live="polite">
+          <div role="status" aria-live="polite">
             {isLoading && <p className="text-sm text-slate-600">Asking the AI…</p>}
+            {result && !isLoading && !error && (
+              <p className="sr-only">
+                AI suggests {result.priority} priority (current: {request.priority}),{' '}
+                {result.confidence}% confidence.
+              </p>
+            )}
           </div>
           {error && (
             <div className="space-y-2">

@@ -27,7 +27,9 @@ export const ServiceRequestsTable: FC = () => {
   const [rows, setRows] = useState<ServiceRequestRow[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedRequest, setSelectedRequest] = useState<ServiceRequestRow | null>(null);
+  // Keep only the id so the modal always reads the latest row from `rows`.
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selectedRequest = rows?.find((r) => r.id === selectedId) ?? null;
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -48,7 +50,17 @@ export const ServiceRequestsTable: FC = () => {
         if (!res.ok || !body?.success) {
           throw new Error(body?.error ?? `Request failed (${res.status})`);
         }
-        setRows(body.data as ServiceRequestRow[]);
+        const fresh = body.data as ServiceRequestRow[];
+        // A GET that started before a PATCH can resolve after it: keep the
+        // newer copy of each row (ISO timestamps compare lexicographically).
+        setRows((prev) => {
+          if (!prev) return fresh;
+          const current = new Map(prev.map((r) => [r.id, r]));
+          return fresh.map((r) => {
+            const local = current.get(r.id);
+            return local && local.updatedAt > r.updatedAt ? local : r;
+          });
+        });
         setIsLoading(false);
       })
       .catch((err: unknown) => {
@@ -70,7 +82,7 @@ export const ServiceRequestsTable: FC = () => {
   };
 
   const handleCloseModal = () => {
-    setSelectedRequest(null);
+    setSelectedId(null);
     triggerRef.current?.focus();
   };
 
@@ -162,7 +174,7 @@ export const ServiceRequestsTable: FC = () => {
                     requestId={req.id}
                     onClick={(e) => {
                       triggerRef.current = e.currentTarget;
-                      setSelectedRequest(req);
+                      setSelectedId(req.id);
                     }}
                   />
                 </td>
