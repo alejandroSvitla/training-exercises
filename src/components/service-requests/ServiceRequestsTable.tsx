@@ -1,24 +1,16 @@
 'use client';
 
-import { type FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { getCategoryIcon, getPriorityColor, getStatusColor } from '@/lib/utils';
 import { SortableHeader, type SortOrder } from './SortableHeader';
+import { TriageButton } from './TriageButton';
+import { AITriageModal } from './AITriageModal';
+import type { ServiceRequestRow } from './types';
+
+export type { ServiceRequestRow };
 
 type SortField = 'id' | 'title' | 'category' | 'priority' | 'status' | 'location';
-
-interface ServiceRequestRow {
-  id: string;
-  title: string;
-  description: string;
-  category: string;
-  priority: string;
-  status: string;
-  location: string;
-  reportedBy: string;
-  createdAt: string;
-  updatedAt: string;
-}
 
 const COLUMNS: { label: string; field: SortField }[] = [
   { label: 'ID', field: 'id' },
@@ -35,6 +27,8 @@ export const ServiceRequestsTable: FC = () => {
   const [rows, setRows] = useState<ServiceRequestRow[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedRequest, setSelectedRequest] = useState<ServiceRequestRow | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -75,6 +69,15 @@ export const ServiceRequestsTable: FC = () => {
     }
   };
 
+  const handleCloseModal = () => {
+    setSelectedRequest(null);
+    triggerRef.current?.focus();
+  };
+
+  const handleApplied = (updated: ServiceRequestRow) => {
+    setRows((prev) => (prev ? prev.map((r) => (r.id === updated.id ? updated : r)) : prev));
+  };
+
   return (
     <div>
       <div className="flex justify-end mb-2">
@@ -106,6 +109,9 @@ export const ServiceRequestsTable: FC = () => {
                   onSort={(f) => handleSort(f as SortField)}
                 />
               ))}
+              <th scope="col" className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">
+                AI
+              </th>
             </tr>
           </thead>
           <tbody
@@ -113,14 +119,14 @@ export const ServiceRequestsTable: FC = () => {
           >
             {rows === null && isLoading && (
               <tr>
-                <td colSpan={COLUMNS.length} className="px-4 py-6 text-center text-sm text-slate-500">
+                <td colSpan={COLUMNS.length + 1} className="px-4 py-6 text-center text-sm text-slate-500">
                   Loading service requests…
                 </td>
               </tr>
             )}
             {rows !== null && rows.length === 0 && !error && (
               <tr>
-                <td colSpan={COLUMNS.length} className="px-4 py-6 text-center text-sm text-slate-500">
+                <td colSpan={COLUMNS.length + 1} className="px-4 py-6 text-center text-sm text-slate-500">
                   No service requests found.
                 </td>
               </tr>
@@ -151,11 +157,28 @@ export const ServiceRequestsTable: FC = () => {
                   </span>
                 </td>
                 <td className="px-4 py-3 text-sm text-slate-900">{req.location}</td>
+                <td className="px-4 py-3">
+                  <TriageButton
+                    requestId={req.id}
+                    onClick={(e) => {
+                      triggerRef.current = e.currentTarget;
+                      setSelectedRequest(req);
+                    }}
+                  />
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      {selectedRequest && (
+        <AITriageModal
+          request={selectedRequest}
+          onClose={handleCloseModal}
+          onApplied={handleApplied}
+        />
+      )}
     </div>
   );
 };
