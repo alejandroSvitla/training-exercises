@@ -1,47 +1,51 @@
 # Current Development State
 
-> Last Updated: 2026-12-17T20:29:23-03:00
-> Session: session-2026-12-17-2016 (ended)
+> Last Updated: 2026-12-17T21:14:00-03:00
+> Session: session-2026-12-17-2058 (ended)
 
 ## Active Work
 
 ### In Progress
-- CLA-6 Inline AI Priority Triage for Service Requests (High, assigned to Alejandro Panta). Session 6 Section 3.
-- CLA-5 Add Zod Validation to API Routes (Medium, unassigned). Triage routes done in Session 5; `/api/service-requests` GET filters and POST remain. Session 6 Section 2.
+- CLA-6 Inline AI Priority Triage for Service Requests (High). Implemented and reviewed on `feature/session-6` (store + PATCH, modal UI, fixes). Open: E2E tests with AI mock (decision pending), manual browser check, low review findings.
 
 ### Active Worktrees
-- None
+- None (agent worktrees removed after merge)
 
 ### Blocked
 - None
 
 ### Recently Completed
-- CLA-7 Sortable columns for Service Requests table (`24c80a3`, 2026-12-17)
-- Session 5 AI triage enhancements: batch endpoint, cache, zod triage schemas (`cd60245`)
-- Session 3 environment setup: Claude Workflow System (nextjs-development)
+- CLA-5 Add Zod Validation to API Routes (`834f24f`, Done 2026-12-17)
+- CLA-7 test plans for Service Requests page and route (`b72dbd7`)
+- CLA-7 Sortable columns for Service Requests table (`24c80a3`)
+- `dev-manager` agent created (`.claude/agents/dev-manager.md`)
 
 ## Next Priorities
 
-1. `/GenerateTests` for the Service Requests page and API route (Session 6 step 1.7)
-2. Session 6 Section 2: bug session for CLA-5 (`/ReviewCode`, SQL-injection scenario, `/FixBug` in a worktree)
-3. Create the `dev-manager` agent, then Section 3 (CLA-6 with parallel agents in worktrees)
-4. Push `feature/session-6` (1 commit ahead of origin)
+1. Decide CLA-6 E2E work: do now (Playwright + `@axe-core/playwright` + `E2E_MOCK_AI` in `groq.ts`, ~1.5-2 h) or split into a new issue; then close CLA-6
+2. Manual browser check of the triage modal
+3. Push `feature/session-6`
+4. Session 6 debrief questions, then Session 7
 
 ## Open Questions
 
-- Original course PRDs (Coda doc k2U-31c43Y) are not readable; own copies are reconstructions. Compare if access is granted.
-- Restore `.github/workflows` and add ANTHROPIC_API_KEY to the fork's secrets? (CI reviews; no paid API key decided so far)
+- Original course PRDs (Coda doc k2U-31c43Y) are not readable; own copies are reconstructions
+- Restore `.github/workflows` and add ANTHROPIC_API_KEY to the fork's secrets? (no paid API key decided so far)
 
 ## Technical Debt
 
-- `ServiceRequest` type in `src/types/index.ts` disagrees with `seed.json` (string IDs, `createdAt`, statuses `assigned`/`in-progress`/`completed`)
-- No test framework installed
-- Deliberate vulnerabilities in 4 files are training material for Sessions 5 & 10: do not fix
+- `ServiceRequest` type in `src/types/index.ts` disagrees with `seed.json`
+- No test framework installed (CLA-5 and CLA-6 DoD both ask for Playwright)
+- `PRIORITIES`/`CATEGORIES` duplicated in `triage-schemas.ts` and `service-request-schemas.ts`
+- `/api/ai/triage` validation errors use `fieldErrors` instead of `fields`
+- POST `/api/service-requests` does not write to the in-memory store; store resets on server restart
+- Deliberate vulnerabilities are training material for Sessions 5 & 10: do not fix
 - `better-sqlite3` installed but unused
 
 ## Notes
 
 - origin = alejandroSvitla/training-exercises (fork); upstream = RedBlueAI/training-exercises (read-only)
+- Agent worktrees (`isolation: worktree`) start from `main`: tell agents to reset to the working branch first
 - Coda: own doc `ai-training-exercises` holds "PRD: Session 6" and "PRD: Inline AI Priority Triage"; local copy in `docs/planning/prds/`
 
 ---
