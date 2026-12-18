@@ -1,41 +1,46 @@
 # Current Development State
 
-> Last Updated: 2026-12-17T21:14:00-03:00
-> Session: session-2026-12-17-2058 (ended)
+> Last Updated: 2026-12-18T17:59:00-03:00
+> Session: session-2026-12-18-1723 (ended)
 
 ## Active Work
 
 ### In Progress
-- CLA-6 Inline AI Priority Triage for Service Requests (High). Implemented and reviewed on `feature/session-6` (store + PATCH, modal UI, fixes). Open: E2E tests with AI mock (decision pending), manual browser check, low review findings.
+- Session 7 (PRD Validation & Technical Feasibility): required exercises done on `feature/session-7`. PRD `real-time-technician-tracking` is `feasibility-assessed` (validation 24%, enrichment XL, feasibility LOW, recommendation DEFER). Planning docs not yet committed.
+- CLA-6 Inline AI Priority Triage (High). Implemented and reviewed, merged to main via PR #1. Open: E2E tests with AI mock (decision pending), manual browser check, low review findings.
 
 ### Active Worktrees
-- None (agent worktrees removed after merge)
+- None
 
 ### Blocked
 - None
 
 ### Recently Completed
-- CLA-5 Add Zod Validation to API Routes (`834f24f`, Done 2026-12-17)
-- CLA-7 test plans for Service Requests page and route (`b72dbd7`)
-- CLA-7 Sortable columns for Service Requests table (`24c80a3`)
-- `dev-manager` agent created (`.claude/agents/dev-manager.md`)
+- Session 7 pipeline: intake, validate (all + implementability), enrich (standard), feasibility (2 teams), recommendation
+- feature/session-6 merged to main (PR #1, `06a5041`)
+- CLA-5 Add Zod Validation to API Routes (`834f24f`)
+- CLA-7 Sortable columns and test plans
 
 ## Next Priorities
 
-1. Decide CLA-6 E2E work: do now (Playwright + `@axe-core/playwright` + `E2E_MOCK_AI` in `groq.ts`, ~1.5-2 h) or split into a new issue; then close CLA-6
-2. Manual browser check of the triage modal
-3. Push `feature/session-6`
-4. Session 6 debrief questions, then Session 7
+1. Commit Session 7 planning docs on `feature/session-7`
+2. Session 7 homework: `/PRDSequence` with `field-service-dashboard` (all four weights), adapt validator checklist (rollback, battery), propose team threshold (80%) and estimation scale
+3. Session 8: `/Breakdown` on `real-time-technician-tracking`
+4. CLA-6 E2E decision and close
 
 ## Open Questions
 
 - Original course PRDs (Coda doc k2U-31c43Y) are not readable; own copies are reconstructions
 - Restore `.github/workflows` and add ANTHROPIC_API_KEY to the fork's secrets? (no paid API key decided so far)
+- Create `knowledge/team/team-roster.md` from the template so feasibility can cross-check teams?
+- Define a team T-shirt to person-days mapping (feasibility agent assumed S=3, M=8, L=20, XL=40)
 
 ## Technical Debt
 
-- `ServiceRequest` type in `src/types/index.ts` disagrees with `seed.json`
+- `ServiceRequest`/`Technician` types in `src/types/index.ts` disagree with `seed.json` and `src/lib/seed.ts`
+- `src/lib/scheduling.ts` midnight-crossing bug (blocks Proximity Dispatch in the tracking PRD)
 - No test framework installed (CLA-5 and CLA-6 DoD both ask for Playwright)
+- No authentication on any API route
 - `PRIORITIES`/`CATEGORIES` duplicated in `triage-schemas.ts` and `service-request-schemas.ts`
 - `/api/ai/triage` validation errors use `fieldErrors` instead of `fields`
 - POST `/api/service-requests` does not write to the in-memory store; store resets on server restart
@@ -46,7 +51,8 @@
 
 - origin = alejandroSvitla/training-exercises (fork); upstream = RedBlueAI/training-exercises (read-only)
 - Agent worktrees (`isolation: worktree`) start from `main`: tell agents to reset to the working branch first
-- Coda: own doc `ai-training-exercises` holds "PRD: Session 6" and "PRD: Inline AI Priority Triage"; local copy in `docs/planning/prds/`
+- PRD reports live only in `docs/planning/prds/` (no Linear/Coda write-back except intake and breakdown)
+- Coda: own doc `ai-training-exercises` holds "PRD: Session 6" and "PRD: Inline AI Priority Triage"
 
 ---
 
