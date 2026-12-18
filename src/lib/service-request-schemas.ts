@@ -43,6 +43,12 @@ export type CreateServiceRequestInput = z.infer<typeof createServiceRequestSchem
 export function toFieldErrors(error: z.ZodError, fallbackKey = 'body'): Record<string, string> {
   const fields: Record<string, string> = {};
   for (const issue of error.issues) {
+    if (issue.code === 'unrecognized_keys') {
+      for (const unknownKey of issue.keys) {
+        if (!(unknownKey in fields)) fields[unknownKey] = 'Unrecognized key';
+      }
+      continue;
+    }
     const key = String(issue.path[0] ?? fallbackKey);
     if (!(key in fields)) fields[key] = issue.message;
   }
