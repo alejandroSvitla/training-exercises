@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import seedData from '@/data/seed.json';
+import { listServiceRequests } from '@/lib/service-request-store';
 import {
   createServiceRequestSchema,
   listQuerySchema,
@@ -32,7 +33,7 @@ export async function GET(request: NextRequest) {
   }
   const { q: query, category, priority, status, sortBy, sortOrder } = parsedQuery.data;
 
-  let results = [...seedData.serviceRequests];
+  let results = listServiceRequests();
 
   // ⚠️ DELIBERATE VULNERABILITY — Session 10 Security Exercise
   // In a real app with SQL, this would be SQL injection.

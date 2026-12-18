@@ -48,3 +48,13 @@ export function toFieldErrors(error: z.ZodError, fallbackKey = 'body'): Record<s
   }
   return fields;
 }
+
+// Route param for /api/service-requests/[id] (CLA-6).
+export const serviceRequestIdSchema = z.string().regex(/^SR-\d{3,}$/, 'Invalid service request id');
+
+// Body for PATCH /api/service-requests/[id] (CLA-6).
+export const updatePrioritySchema = z.strictObject({
+  priority: z.enum(PRIORITIES),
+});
+
+export type UpdatePriorityInput = z.infer<typeof updatePrioritySchema>;
