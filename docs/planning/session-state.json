@@ -1,47 +1,100 @@
 {
   "schemaVersion": "1.0.0",
   "session": {
-    "id": "session-2026-12-18-1723",
-    "startedAt": "2026-12-18T17:23:00-03:00",
-    "lastActivity": "2026-12-18T17:59:00-03:00",
+    "id": "session-2026-12-19-1016",
+    "startedAt": "2026-12-19T10:16:00-03:00",
+    "lastActivity": "2026-12-19T10:32:00-03:00",
     "status": "ended",
-    "endedAt": "2026-12-18T17:59:00-03:00",
     "focus": "planning",
-    "previousSession": { "id": "session-2026-12-17-2058", "endedAt": "2026-12-17T21:14:00-03:00" }
+    "previousSession": {
+      "id": "session-2026-12-18-1723",
+      "endedAt": "2026-12-18T17:59:00-03:00"
+    },
+    "endedAt": "2026-12-19T10:32:00-03:00"
   },
   "work": {
     "currentTask": {
-      "title": "Commit Session 7 planning docs, then Session 7 homework (/PRDSequence with field-service-dashboard) or Session 8 /Breakdown on real-time-technician-tracking",
+      "title": "Commit Session 8 planning docs and roster on feature/session-8 (PR to main), then Session 9 or Session 8 homework (/CycleStatus, /CycleRetro, /CycleSummary)",
       "issueId": null
     },
     "inProgress": [
-      { "title": "Inline AI Priority Triage: implemented and reviewed; E2E tests and browser check pending", "issueId": "CLA-6" }
+      {
+        "title": "Inline AI Priority Triage: implemented and reviewed; E2E tests and browser check pending",
+        "issueId": "CLA-6"
+      }
     ],
     "completed": [
-      { "title": "Session 7 pipeline on real-time-technician-tracking: intake, validate all (24%) + implementability (15%), enrich standard (XL), feasibility 2BE/1FE and 1BE/1FE/1QA (LOW, DEFER), 5A recommendation (uncommitted)", "issueId": null },
-      { "title": "Inline AI triage: store + PATCH, modal UI, dev-manager fixes, reviewer fixes (1df75d9..ab288ea)", "issueId": "CLA-6" },
-      { "title": "Create the dev-manager agent (4e361c0)", "issueId": null },
-      { "title": "Add Zod Validation to /api/service-requests (834f24f, Linear Done)", "issueId": "CLA-5" },
-      { "title": "Test plans for service-requests page and API route (step 1.7, b72dbd7)", "issueId": "CLA-7" },
-      { "title": "Session 3 environment setup: Claude Workflow System installed, CLAUDE.md customized", "issueId": null },
-      { "title": "Session 5 AI triage enhancements (batch endpoint, cache, zod triage schemas)", "issueId": null },
-      { "title": "Sortable columns for Service Requests table", "issueId": "CLA-7" }
+      {
+        "title": "Session 8: team roster, /Breakdown dry run (57 items, 372.6h adjusted, ~2.8 cycles), /CyclePlan cycle-2026-12-21 (simulated live map slice), scope adjustment v2, /CycleCommit dry run (uncommitted)",
+        "issueId": null
+      },
+      {
+        "title": "Session 7 pipeline on real-time-technician-tracking: intake, validate all (24%) + implementability (15%), enrich standard (XL), feasibility 2BE/1FE and 1BE/1FE/1QA (LOW, DEFER), 5A recommendation (0ecb0ec, merged PR #2)",
+        "issueId": null
+      },
+      {
+        "title": "Inline AI triage: store + PATCH, modal UI, dev-manager fixes, reviewer fixes (1df75d9..ab288ea)",
+        "issueId": "CLA-6"
+      },
+      {
+        "title": "Create the dev-manager agent (4e361c0)",
+        "issueId": null
+      },
+      {
+        "title": "Add Zod Validation to /api/service-requests (834f24f, Linear Done)",
+        "issueId": "CLA-5"
+      },
+      {
+        "title": "Test plans for service-requests page and API route (step 1.7, b72dbd7)",
+        "issueId": "CLA-7"
+      },
+      {
+        "title": "Session 3 environment setup: Claude Workflow System installed, CLAUDE.md customized",
+        "issueId": null
+      },
+      {
+        "title": "Session 5 AI triage enhancements (batch endpoint, cache, zod triage schemas)",
+        "issueId": null
+      },
+      {
+        "title": "Sortable columns for Service Requests table",
+        "issueId": "CLA-7"
+      }
     ],
     "pendingTasks": [
-      { "title": "CLA-6 T5: E2E_MOCK_AI mock + Playwright (chromium/firefox/webkit) + axe scan, or split into new issue", "issueId": "CLA-6" },
-      { "title": "CLA-6 low review findings: focus after failed save, abort PATCH on unmount, POST writes to store", "issueId": "CLA-6" },
-      { "title": "CLA-6: decide on E2E work, manual browser check, then close", "issueId": "CLA-6" },
-      { "title": "Session 7 homework: /PRDSequence real-time-technician-tracking + field-service-dashboard (all four weights); second PRD needs the full pipeline first", "issueId": null },
-      { "title": "Create knowledge/team/team-roster.md from template; add T-shirt to person-days table to technical-feasibility task; add rollback + battery checks to validator checklist", "issueId": null }
+      {
+        "title": "CLA-6 T5: E2E_MOCK_AI mock + Playwright (chromium/firefox/webkit) + axe scan, or split into new issue",
+        "issueId": "CLA-6"
+      },
+      {
+        "title": "CLA-6 low review findings: focus after failed save, abort PATCH on unmount, POST writes to store",
+        "issueId": "CLA-6"
+      },
+      {
+        "title": "CLA-6: decide on E2E work, manual browser check, then close",
+        "issueId": "CLA-6"
+      },
+      {
+        "title": "Session 7 homework: /PRDSequence real-time-technician-tracking + field-service-dashboard (all four weights); second PRD needs the full pipeline first",
+        "issueId": null
+      },
+      {
+        "title": "Add T-shirt to person-days table to technical-feasibility task; add rollback + battery checks to validator checklist",
+        "issueId": null
+      },
+      {
+        "title": "Session 8 homework: /CycleStatus, /CycleRetro, /CycleSummary on a real sprint",
+        "issueId": null
+      }
     ],
     "blocked": []
   },
   "git": {
-    "branch": "feature/session-7",
+    "branch": "feature/session-8",
     "uncommittedAtStart": 0,
     "commitsThisSession": 0,
-    "lastCommit": "06a5041",
-    "uncommittedAtEnd": "docs/planning/session-state.json, CURRENT-STATE.md, session-summary-2026-12-18.md, 7 files in docs/planning/prds/"
+    "lastCommit": "fdff215",
+    "uncommittedAtEnd": "session-state.json, PRD frontmatter, breakdown.md, docs/planning/cycles/ (plan + commit dry run), knowledge/team/team-roster.md, session docs"
   },
   "blockers": [],
   "decisions": [
@@ -114,6 +167,26 @@
       "description": "Recommendation for real-time-technician-tracking: DEFER",
       "rationale": "24% validation, ~98 pd vs 30 capacity, PII/consent/auth and GPS source unresolved",
       "relatedTask": null
+    },
+    {
+      "description": "Training roster: Alice senior BE 0.8 100%, Bob mid FS 1.0 80% (on-call), Carol junior FE 1.5 100%",
+      "rationale": "Template defaults by seniority; mirrors the class demo allocations",
+      "relatedTask": null
+    },
+    {
+      "description": "Breakdown and commit run as dry runs; nothing created in Linear",
+      "rationale": "PRD validation 24% and Session 7 DEFER; course rule: dry run until trusted",
+      "relatedTask": null
+    },
+    {
+      "description": "Cycle 2026-12-21 planned on holiday-adjusted capacity (8 days, Dec 25 and Jan 1 off)",
+      "rationale": "Capacity formula factors PTO/holidays",
+      "relatedTask": null
+    },
+    {
+      "description": "Scope adjustment v2: Bob out 3 days, security review milestone; remove WI-003, WI-005, WI-016 (stretch), add WI-058",
+      "rationale": "Stay under 90% cap per person",
+      "relatedTask": null
     }
   ],
   "notes": [
@@ -132,7 +205,11 @@
     "Session 7 required exercises done (1A, 2A, 2B, 3A, 4A, 4B, 5A). Skipped optional 1B, 3B, 6A.",
     "PRD real-time-technician-tracking is feasibility-assessed: ready for Session 8 /Breakdown.",
     "5A recommendation was drafted by Claude at the user's request; user should review it before the debrief.",
-    "Planning docs from Session 7 are uncommitted on feature/session-7."
+    "Planning docs from Session 7 are uncommitted on feature/session-7.",
+    "Session 7 merged to main via PR #2 (fdff215). Session 8 starts on feature/session-8.",
+    "Session 8 exercises 1-4 done (roster, breakdown, cycle plan, scope adjustment, commit dry run).",
+    "Real /CycleCommit blockers: no WI issues in Linear, no cycles in team CLA, roster names are not Linear users, Slack not configured.",
+    "PRD real-time-technician-tracking is in status breakdown; Session 8 docs are uncommitted on feature/session-8."
   ],
   "prds": [
     {
@@ -142,14 +219,16 @@
       "path": "docs/planning/prds/real-time-technician-tracking.md",
       "initiative": "INI-LOCAL-real-time-technician-tracking",
       "linear": "skipped",
-      "status": "feasibility-assessed",
+      "status": "breakdown",
       "feasibilityReport": "docs/planning/prds/real-time-technician-tracking-feasibility.md",
       "feasibility": "LOW, DEFER (2 BE, 1 FE, 2 weeks; ~98 pd vs 30)",
       "enrichmentReport": "docs/planning/prds/real-time-technician-tracking-enrichment.md",
       "enrichmentOverride": true,
       "importedAt": "2026-12-18T17:30:00-03:00",
       "validationScore": 24,
-      "validationReport": "docs/planning/prds/real-time-technician-tracking-validation.md"
+      "validationReport": "docs/planning/prds/real-time-technician-tracking-validation.md",
+      "breakdownReport": "docs/planning/prds/real-time-technician-tracking-breakdown.md",
+      "cyclePlan": "docs/planning/cycles/cycle-2026-12-21.md"
     }
   ],
   "mcpConnections": {
@@ -162,9 +241,21 @@
     "variant": "nextjs-development"
   },
   "integrations": {
-    "linear": { "teamName": "Claude-course-svitla", "projectName": "ai-training-exercises" },
-    "coda": { "docId": "2ZHW7u5Ykd", "docName": "ai-training-exercises", "pageId": "section-MnaGyh-JVw", "pageName": "Technical documentation" },
-    "github": { "owner": "alejandroSvitla", "repo": "training-exercises", "upstream": "RedBlueAI/training-exercises" }
+    "linear": {
+      "teamName": "Claude-course-svitla",
+      "projectName": "ai-training-exercises"
+    },
+    "coda": {
+      "docId": "2ZHW7u5Ykd",
+      "docName": "ai-training-exercises",
+      "pageId": "section-MnaGyh-JVw",
+      "pageName": "Technical documentation"
+    },
+    "github": {
+      "owner": "alejandroSvitla",
+      "repo": "training-exercises",
+      "upstream": "RedBlueAI/training-exercises"
+    }
   },
   "testAccounts": []
 }
