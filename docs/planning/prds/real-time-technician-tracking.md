@@ -9,7 +9,8 @@ author: unknown
 version: unknown
 date: unknown
 importedAt: "2026-12-18T17:30:00-03:00"
-status: feasibility-assessed
+status: breakdown
+breakdownReport: docs/planning/prds/real-time-technician-tracking-breakdown.md
 feasibilityReport: docs/planning/prds/real-time-technician-tracking-feasibility.md
 feasibilityReportAlt: docs/planning/prds/real-time-technician-tracking-feasibility-1be-1fe-1qa.md
 validationReport: docs/planning/prds/real-time-technician-tracking-validation.md
