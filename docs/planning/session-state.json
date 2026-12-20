@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0.0",
   "session": {
-    "id": "session-2026-12-19-1016",
-    "startedAt": "2026-12-19T10:16:00-03:00",
-    "lastActivity": "2026-12-19T10:32:00-03:00",
+    "id": "session-2026-12-20-0924",
+    "startedAt": "2026-12-20T09:24:00-03:00",
+    "lastActivity": "2026-12-20T09:51:00-03:00",
     "status": "ended",
-    "focus": "planning",
+    "focus": "maintenance",
     "previousSession": {
-      "id": "session-2026-12-18-1723",
-      "endedAt": "2026-12-18T17:59:00-03:00"
+      "id": "session-2026-12-19-1016",
+      "endedAt": "2026-12-19T10:32:00-03:00"
     },
-    "endedAt": "2026-12-19T10:32:00-03:00"
+    "endedAt": "2026-12-20T09:51:00-03:00"
   },
   "work": {
     "currentTask": {
-      "title": "Commit Session 8 planning docs and roster on feature/session-8 (PR to main), then Session 9 or Session 8 homework (/CycleStatus, /CycleRetro, /CycleSummary)",
+      "title": "Commit Session 10 docs on feature/session-10 (PR to main), then Session 11 or Session 10 governance homework",
       "issueId": null
     },
     "inProgress": [
@@ -24,6 +24,14 @@
       }
     ],
     "completed": [
+      {
+        "title": "Session 10 vulnerability hunt: full security audit (15 findings, gate FAIL), /ReviewCode on service-requests route (BLOCK), manual review, 7 vulnerabilities documented with debrief",
+        "issueId": null
+      },
+      {
+        "title": "Session 9: prompt chain (framing, research, Prompt 9/10, calibration) and service-status-notifications PRD validated 77 (fc4f1af, merged PR #4)",
+        "issueId": null
+      },
       {
         "title": "Session 8: team roster, /Breakdown dry run (57 items, 372.6h adjusted, ~2.8 cycles), /CyclePlan cycle-2026-12-21 (simulated live map slice), scope adjustment v2, /CycleCommit dry run (uncommitted)",
         "issueId": null
@@ -85,16 +93,24 @@
       {
         "title": "Session 8 homework: /CycleStatus, /CycleRetro, /CycleSummary on a real sprint",
         "issueId": null
+      },
+      {
+        "title": "Session 10 homework: NIST-headed AI policy, governance checklist score, AI tool inventory, proprietary slice estimate, 30/60/90 plan for Session 12",
+        "issueId": null
+      },
+      {
+        "title": "Security backlog from audit (deliberate vulnerabilities, do not fix unless an exercise asks)",
+        "issueId": "CLA-13..CLA-25"
       }
     ],
     "blocked": []
   },
   "git": {
-    "branch": "feature/session-8",
+    "branch": "feature/session-10",
     "uncommittedAtStart": 0,
     "commitsThisSession": 0,
-    "lastCommit": "fdff215",
-    "uncommittedAtEnd": "session-state.json, PRD frontmatter, breakdown.md, docs/planning/cycles/ (plan + commit dry run), knowledge/team/team-roster.md, session docs"
+    "lastCommit": "bd940de",
+    "uncommittedAtEnd": "docs/reports (3 reports), docs/planning (state, summary, CURRENT-STATE)"
   },
   "blockers": [],
   "decisions": [
@@ -187,6 +203,21 @@
       "description": "Scope adjustment v2: Bob out 3 days, security review milestone; remove WI-003, WI-005, WI-016 (stretch), add WI-058",
       "rationale": "Stay under 90% cap per person",
       "relatedTask": null
+    },
+    {
+      "description": "createIssues: one Linear issue per audit finding (CLA-13..CLA-25); SEC-11 and SEC-12 linked to existing CLA-8, CLA-9, CLA-12 instead of duplicated",
+      "rationale": "Avoid duplicate backlog items",
+      "relatedTask": null
+    },
+    {
+      "description": "Audit and review run without reading exercises/ hints; review run without the audit report",
+      "rationale": "Measure what each gate finds on its own",
+      "relatedTask": null
+    },
+    {
+      "description": "Vulnerabilities documented, not fixed",
+      "rationale": "Deliberate training code; exercise only asks to find and document",
+      "relatedTask": null
     }
   ],
   "notes": [
@@ -209,7 +240,11 @@
     "Session 7 merged to main via PR #2 (fdff215). Session 8 starts on feature/session-8.",
     "Session 8 exercises 1-4 done (roster, breakdown, cycle plan, scope adjustment, commit dry run).",
     "Real /CycleCommit blockers: no WI issues in Linear, no cycles in team CLA, roster names are not Linear users, Slack not configured.",
-    "PRD real-time-technician-tracking is in status breakdown; Session 8 docs are uncommitted on feature/session-8."
+    "PRD real-time-technician-tracking is in status breakdown; Session 8 docs are uncommitted on feature/session-8.",
+    "Session 8 merged via PR #3 (b6e441e); Session 9 merged via PR #4 (bd940de), run without StartSession/EndSession.",
+    "Session 10 reports: docs/reports/security-audit-2026-12-20.md, code-review-2026-12-20.md, vulnerability-hunt-2026-12-20.md (uncommitted on feature/session-10).",
+    "Audit caught all 7 incl. absences; review: route.ts:38 SQLi comment is misleading (safe .includes filter), POST returns 201 without persisting; auth rated High (audit) vs Critical (review).",
+    "Legacy handler has no importers: SQLi, hardcoded key and admin data are not reachable over HTTP today."
   ],
   "prds": [
     {
@@ -229,6 +264,16 @@
       "validationReport": "docs/planning/prds/real-time-technician-tracking-validation.md",
       "breakdownReport": "docs/planning/prds/real-time-technician-tracking-breakdown.md",
       "cyclePlan": "docs/planning/cycles/cycle-2026-12-21.md"
+    },
+    {
+      "slug": "service-status-notifications",
+      "title": "Service Status Notifications",
+      "source": "knowledge/prd/service-status-notifications.md",
+      "path": "docs/planning/prds/service-status-notifications.md",
+      "linear": "skipped",
+      "status": "validated",
+      "validationScore": 77,
+      "validationReport": "docs/planning/prds/service-status-notifications-validation.md"
     }
   ],
   "mcpConnections": {
