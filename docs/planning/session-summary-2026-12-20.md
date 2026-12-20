@@ -21,3 +21,29 @@ Vulnerability hunt done: the audit caught all 7, including the absences (auth, r
 
 ## Working Tree
 Uncommitted: `docs/reports/` (3 reports), `docs/planning/` (state, summary, CURRENT-STATE).
+
+---
+
+# Session Ended (Session 11)
+
+**Date:** 2026-12-20 | **Duration:** 10:49 – 11:17 (-03:00) | **Focus:** feature (Session 11: Measuring Success & Continuous Improvement)
+
+## Work Completed
+- No commits this session (changes pending commit on `feature/session-11`)
+- Exercise 1 time trial: Priority Badge. Round 1 estimated by the user (360 min, not measured); round 2 with `/ImplementFeature` measured at 3 min (+~1 min human check), understanding 5, satisfaction 5, colors verified in browser
+- Code: new `src/components/service-requests/PriorityBadge.tsx`; `ServiceRequestsTable.tsx` uses it (lint, tsc, build pass)
+- Spec: `docs/specs/priority-badge.md`
+- Exercise 2: `docs/planning/session-11/roi-worksheet-2026-12-20.md` (Parts 1-5 + debrief); ROI range $3.6k / $17.1k / $39.6k net per year (3 devs, $60/h and $150/seat/month are assumptions)
+- No Linear issues changed
+
+## Carried Over
+- Session 11 homework for Session 12: run the three MCP prompts (GitHub delivery, Linear cycle time, Cowork scorecard), baseline for 3-5 metrics with owners, answers to the three leader questions
+- Session 10 governance homework (NIST policy, checklist, inventory, 30/60/90 plan)
+- Follow-up: use PriorityBadge in the 4 other places with the same inline span (detail page, AITriageModal, PriorityComparison, TriageResultCard)
+- CLA-6 E2E decision and close
+
+## Handoff Notes
+Round 1 is an estimate, so the time delta is calibration, not ROI input. Next: commit Session 11 on feature/session-11, PR to main, then Session 12 (capstone).
+
+## Working Tree
+Uncommitted: PriorityBadge.tsx (new), ServiceRequestsTable.tsx, docs/specs/priority-badge.md, docs/planning/session-11/, session docs.

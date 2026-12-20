@@ -2,7 +2,8 @@
 
 import { type FC, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { getCategoryIcon, getPriorityColor, getStatusColor } from '@/lib/utils';
+import { getCategoryIcon, getStatusColor } from '@/lib/utils';
+import { PriorityBadge } from './PriorityBadge';
 import { SortableHeader, type SortOrder } from './SortableHeader';
 import { TriageButton } from './TriageButton';
 import { AITriageModal } from './AITriageModal';
@@ -159,9 +160,7 @@ export const ServiceRequestsTable: FC = () => {
                   {getCategoryIcon(req.category)} {req.category}
                 </td>
                 <td className="px-4 py-3">
-                  <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${getPriorityColor(req.priority)}`}>
-                    {req.priority}
-                  </span>
+                  <PriorityBadge priority={req.priority} />
                 </td>
                 <td className="px-4 py-3">
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${getStatusColor(req.status)}`}>
