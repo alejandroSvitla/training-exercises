@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0.0",
   "session": {
-    "id": "session-2026-12-20-0924",
-    "startedAt": "2026-12-20T09:24:00-03:00",
-    "lastActivity": "2026-12-20T09:51:00-03:00",
+    "id": "session-2026-12-20-1049",
+    "startedAt": "2026-12-20T10:49:00-03:00",
+    "lastActivity": "2026-12-20T11:17:00-03:00",
     "status": "ended",
-    "focus": "maintenance",
+    "focus": "feature",
     "previousSession": {
-      "id": "session-2026-12-19-1016",
-      "endedAt": "2026-12-19T10:32:00-03:00"
+      "id": "session-2026-12-20-0924",
+      "endedAt": "2026-12-20T09:51:00-03:00"
     },
-    "endedAt": "2026-12-20T09:51:00-03:00"
+    "endedAt": "2026-12-20T11:17:00-03:00"
   },
   "work": {
     "currentTask": {
-      "title": "Commit Session 10 docs on feature/session-10 (PR to main), then Session 11 or Session 10 governance homework",
+      "title": "Commit Session 11 on feature/session-11 (PR to main), then Session 12 capstone prep (MCP baseline prompts, scorecard, 30/60/90 plan)",
       "issueId": null
     },
     "inProgress": [
@@ -24,6 +24,10 @@
       }
     ],
     "completed": [
+      {
+        "title": "Session 11: PriorityBadge time trial (manual 360 min est. vs AI 3 min measured), PriorityBadge component in service requests table, ROI worksheet + debrief",
+        "issueId": null
+      },
       {
         "title": "Session 10 vulnerability hunt: full security audit (15 findings, gate FAIL), /ReviewCode on service-requests route (BLOCK), manual review, 7 vulnerabilities documented with debrief",
         "issueId": null
@@ -101,16 +105,24 @@
       {
         "title": "Security backlog from audit (deliberate vulnerabilities, do not fix unless an exercise asks)",
         "issueId": "CLA-13..CLA-25"
+      },
+      {
+        "title": "Session 11 homework: three MCP prompts (GitHub, Linear, Cowork scorecard), baseline 3-5 metrics with owners, three leader questions",
+        "issueId": null
+      },
+      {
+        "title": "Use PriorityBadge in detail page, AITriageModal, PriorityComparison, TriageResultCard",
+        "issueId": null
       }
     ],
     "blocked": []
   },
   "git": {
-    "branch": "feature/session-10",
+    "branch": "feature/session-11",
     "uncommittedAtStart": 0,
     "commitsThisSession": 0,
-    "lastCommit": "bd940de",
-    "uncommittedAtEnd": "docs/reports (3 reports), docs/planning (state, summary, CURRENT-STATE)"
+    "lastCommit": "d55d3e3",
+    "uncommittedAtEnd": "PriorityBadge.tsx, ServiceRequestsTable.tsx, spec, roi worksheet, session docs"
   },
   "blockers": [],
   "decisions": [
@@ -218,6 +230,21 @@
       "description": "Vulnerabilities documented, not fixed",
       "rationale": "Deliberate training code; exercise only asks to find and document",
       "relatedTask": null
+    },
+    {
+      "description": "Round 1 of the time trial estimated (6 h), not measured",
+      "rationale": "User choice; recorded as estimate in the worksheet",
+      "relatedTask": null
+    },
+    {
+      "description": "PriorityBadge scope: service requests table only",
+      "rationale": "Exercise scope; other 4 inline spans left as follow-up",
+      "relatedTask": null
+    },
+    {
+      "description": "ROI worksheet uses labelled assumptions ($60/h loaded, $150/seat/month, 3 devs) and a low/expected/high range",
+      "rationale": "Session rule: range from own numbers; benchmarks only as high case",
+      "relatedTask": null
     }
   ],
   "notes": [
@@ -244,7 +271,10 @@
     "Session 8 merged via PR #3 (b6e441e); Session 9 merged via PR #4 (bd940de), run without StartSession/EndSession.",
     "Session 10 reports: docs/reports/security-audit-2026-12-20.md, code-review-2026-12-20.md, vulnerability-hunt-2026-12-20.md (uncommitted on feature/session-10).",
     "Audit caught all 7 incl. absences; review: route.ts:38 SQLi comment is misleading (safe .includes filter), POST returns 201 without persisting; auth rated High (audit) vs Critical (review).",
-    "Legacy handler has no importers: SQLi, hardcoded key and admin data are not reachable over HTTP today."
+    "Legacy handler has no importers: SQLi, hardcoded key and admin data are not reachable over HTTP today.",
+    "Session 10 merged via PR #5 (d55d3e3). Session 11 starts on feature/session-11.",
+    "Session 11 changes uncommitted on feature/session-11: PriorityBadge.tsx, ServiceRequestsTable.tsx, docs/specs/priority-badge.md, docs/planning/session-11/roi-worksheet-2026-12-20.md.",
+    "No cn() helper exists in src/lib/utils.ts even though the CLAUDE.md component example uses it."
   ],
   "prds": [
     {

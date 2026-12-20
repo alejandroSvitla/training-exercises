@@ -1,12 +1,12 @@
 # Current Development State
 
-> Last Updated: 2026-12-20T09:51:00-03:00
-> Session: session-2026-12-20-0924 (ended)
+> Last Updated: 2026-12-20T11:17:00-03:00
+> Session: session-2026-12-20-1049 (ended)
 
 ## Active Work
 
 ### In Progress
-- Session 10 (Security, Quality & Governance): vulnerability hunt done on `feature/session-10`. Reports in `docs/reports/` (security audit 2026-12-20: 15 findings, gate FAIL; code review: BLOCK; vulnerability-hunt with debrief). Docs not yet committed.
+- Session 11 (Measuring Success): PriorityBadge component + time trial and ROI worksheet on `feature/session-11` (uncommitted).
 - Security backlog CLA-13..CLA-25 (Backlog) from the audit: deliberate training vulnerabilities, do not fix unless an exercise asks.
 - CLA-6 Inline AI Priority Triage (High). Implemented and reviewed, merged to main via PR #1. Open: E2E tests with AI mock (decision pending), manual browser check, low review findings.
 
@@ -17,6 +17,7 @@
 - None
 
 ### Recently Completed
+- Session 10 vulnerability hunt merged (PR #5, `d55d3e3`)
 - Session 9 PRD creation merged (PR #4, `bd940de`); Session 8 planning merged (PR #3, `b6e441e`)
 - Session 7 PRD pipeline merged to main (PR #2, `fdff215`)
 - Session 7 pipeline: intake, validate (all + implementability), enrich (standard), feasibility (2 teams), recommendation
@@ -26,8 +27,8 @@
 
 ## Next Priorities
 
-1. Commit Session 10 reports on `feature/session-10`, PR to main
-2. Session 11: Measuring Success & Continuous Improvement
+1. Commit Session 11 on `feature/session-11`, PR to main
+2. Session 12 capstone: 30/60/90 rollout plan with baseline (MCP prompts), scorecard and ROI range
 3. Session 10 homework: NIST-headed AI policy, governance checklist, AI inventory, 30/60/90 plan (Session 12)
 4. Homework: `/CycleStatus`, `/CycleRetro`, `/CycleSummary` (S8); `/PRDSequence` (S7)
 5. CLA-6 E2E decision and close
@@ -52,6 +53,7 @@
 - POST `/api/service-requests` does not write to the in-memory store; store resets on server restart
 - Deliberate vulnerabilities are training material for Sessions 5 & 10: do not fix
 - `better-sqlite3` installed but unused
+- No `cn()` helper in `src/lib/utils.ts` (CLAUDE.md example uses it); priority span still inline in 4 places besides PriorityBadge
 
 ## Notes
 
